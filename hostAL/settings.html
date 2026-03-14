@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Rishitech Hotel Management System</title>
+    <meta name="description" content="Rishitech Hotel Admin - System Settings">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .dashboard-main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--dark-bg);
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+        }
+        
+        .logout-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+        
+        .settings-nav {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1rem;
+            height: fit-content;
+        }
+        
+        .settings-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            margin-bottom: 0.5rem;
+        }
+        
+        .settings-nav-item:hover {
+            background: var(--dark-bg);
+            color: var(--text-light);
+        }
+        
+        .settings-nav-item.active {
+            background: var(--gradient-gold);
+            color: var(--text-dark);
+        }
+        
+        .settings-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        
+        .settings-section {
+            display: none;
+        }
+        
+        .settings-section.active {
+            display: block;
+        }
+        
+        .settings-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        
+        .settings-section > p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--dark-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--dark-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        
+        .toggle-info h5 {
+            margin: 0;
+            color: var(--text-light);
+        }
+        
+        .toggle-info p {
+            margin: 0.25rem 0 0;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .toggle {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--glass-border);
+            transition: 0.3s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        
+        .toggle input:checked + .toggle-slider {
+            background-color: var(--primary-color);
+        }
+        
+        .toggle input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            border: none;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-gold);
+            color: var(--text-dark);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .btn-danger:hover {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--glass-bg);
+            border-color: var(--text-light);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification.success {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .notification.error {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .danger-zone {
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            background: rgba(239, 68, 68, 0.05);
+        }
+        
+        .danger-zone h4 {
+            color: #ef4444;
+            margin-bottom: 0.5rem;
+        }
+        
+        .danger-zone p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .dashboard-main {
+                margin-left: 0;
+            }
+            
+            .dashboard-sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .dashboard-sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard Sidebar -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">RH</div>
+            <span class="logo-text">Rishitech Hotel</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">
+                <i class="fas fa-th-large"></i>
+                Dashboard
+            </a>
+            <a href="booking.html">
+                <i class="fas fa-calendar-alt"></i>
+                Bookings
+            </a>
+            <a href="rooms.html">
+                <i class="fas fa-bed"></i>
+                Rooms
+            </a>
+            <a href="guests.html">
+                <i class="fas fa-users"></i>
+                Guests
+            </a>
+            <a href="reports.html">
+                <i class="fas fa-chart-bar"></i>
+                Reports
+            </a>
+            <a href="settings.html" class="active">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+            <a href="#" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="dashboard-header">
+            <div>
+                <h1>Settings</h1>
+                <p class="text-secondary">Manage your hotel system preferences</p>
+            </div>
+            <div class="header-actions">
+                <div class="user-profile">
+                    <div class="user-avatar">A</div>
+                    <span>Admin</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <div class="settings-grid">
+            <!-- Settings Navigation -->
+            <div class="settings-nav">
+                <div class="settings-nav-item active" onclick="showSection('general')">
+                    <i class="fas fa-cog"></i>
+                    General
+                </div>
+                <div class="settings-nav-item" onclick="showSection('hotel')">
+                    <i class="fas fa-hotel"></i>
+                    Hotel Info
+                </div>
+                <div class="settings-nav-item" onclick="showSection('booking')">
+                    <i class="fas fa-calendar-alt"></i>
+                    Booking
+                </div>
+                <div class="settings-nav-item" onclick="showSection('notifications')">
+                    <i class="fas fa-bell"></i>
+                    Notifications
+                </div>
+                <div class="settings-nav-item" onclick="showSection('security')">
+                    <i class="fas fa-shield-alt"></i>
+                    Security
+                </div>
+                <div class="settings-nav-item" onclick="showSection('data')">
+                    <i class="fas fa-database"></i>
+                    Data
+                </div>
+            </div>
+
+            <!-- Settings Content -->
+            <div class="settings-content">
+                <!-- General Settings -->
+                <div class="settings-section active" id="general">
+                    <h3>General Settings</h3>
+                    <p>Configure general system preferences</p>
+                    
+                    <div class="form-group">
+                        <label>System Language</label>
+                        <select id="language">
+                            <option value="en">English</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Time Zone</label>
+                        <select id="timezone">
+                            <option value="UTC">UTC</option>
+                            <option value="America/New_York">Eastern Time (ET)</option>
+                            <option value="America/Los_Angeles">Pacific Time (PT)</option>
+                            <option value="Asia/Kolkata">India (IST)</option>
+                            <option value="Europe/London">London (GMT)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Date Format</label>
+                        <select id="dateFormat">
+                            <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                            <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                            <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <select id="currency">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="INR">INR (₹)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="saveSettings('general')">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hotel Info Settings -->
+                <div class="settings-section" id="hotel">
+                    <h3>Hotel Information</h3>
+                    <p>Manage your hotel details</p>
+                    
+                    <div class="form-group">
+                        <label>Hotel Name</label>
+                        <input type="text" id="hotelName" value="Rishitech Hotel">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tagline</label>
+                        <input type="text" id="hotelTagline" value="Experience Luxury Redefined">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="hotelAddress" rows="3">123 Luxury Avenue, New York, NY 10001</textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="hotelPhone" value="+1 234 567 8900">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="hotelEmail" value="info@smarthotel.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Check-in Time</label>
+                            <input type="time" id="checkInTime" value="14:00">
+                        </div>
+                        <div class="form-group">
+                            <label>Check-out Time</label>
+                            <input type="time" id="checkOutTime" value="11:00">
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="saveSettings('hotel')">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Booking Settings -->
+                <div class="settings-section" id="booking">
+                    <h3>Booking Settings</h3>
+                    <p>Configure booking preferences</p>
+                    
+                    <div class="form-group">
+                        <label>Maximum Advance Booking (days)</label>
+                        <input type="number" id="maxAdvanceDays" value="365" min="1" max="730">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Minimum Stay (nights)</label>
+                        <input type="number" id="minStay" value="1" min="1" max="30">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Cancellation Policy</label>
+                        <select id="cancellationPolicy">
+                            <option value="free">Free Cancellation</option>
+                            <option value="flexible">Flexible (24h before)</option>
+                            <option value="strict">Strict (No refund)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Allow Same-Day Booking</h5>
+                            <p>Enable bookings for the same day</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="sameDayBooking" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Require Deposit</h5>
+                            <p>Require payment deposit at booking</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="requireDeposit">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Auto-Confirm Bookings</h5>
+                            <p>Automatically confirm all bookings</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="autoConfirm">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="saveSettings('booking')">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="settings-section" id="notifications">
+                    <h3>Notification Settings</h3>
+                    <p>Manage email and system notifications</p>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Booking Confirmations</h5>
+                            <p>Send email when booking is confirmed</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="notifBooking" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Payment Notifications</h5>
+                            <p>Send email for payment transactions</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="notifPayment" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Cancellation Alerts</h5>
+                            <p>Notify when booking is cancelled</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="notifCancellation" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Daily Summary</h5>
+                            <p>Receive daily report summary</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="notifDailySummary">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Low Occupancy Alert</h5>
+                            <p>Alert when occupancy drops below threshold</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="notifLowOccupancy" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="saveSettings('notifications')">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="settings-section" id="security">
+                    <h3>Security Settings</h3>
+                    <p>Configure system security options</p>
+                    
+                    <div class="form-group">
+                        <label>Session Timeout (minutes)</label>
+                        <input type="number" id="sessionTimeout" value="30" min="5" max="120">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Minimum Password Length</label>
+                        <input type="number" id="minPasswordLength" value="6" min="4" max="20">
+                    </div>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Two-Factor Authentication</h5>
+                            <p>Require 2FA for admin login</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="enable2FA">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Remember Device</h5>
+                            <p>Allow login from trusted devices</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="rememberDevice" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-switch">
+                        <div class="toggle-info">
+                            <h5>Login Notifications</h5>
+                            <p>Alert on new device login</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="loginNotifications" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="saveSettings('security')">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Data Settings -->
+                <div class="settings-section" id="data">
+                    <h3>Data Management</h3>
+                    <p>Manage your hotel data</p>
+                    
+                    <div class="form-group">
+                        <label>Export Data</label>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                            Download all your hotel data as JSON
+                        </p>
+                        <button class="btn btn-secondary" onclick="exportData()">
+                            <i class="fas fa-download"></i> Export All Data
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Import Data</label>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                            Import data from a backup file
+                        </p>
+                        <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">
+                            <i class="fas fa-upload"></i> Import Data
+                        </button>
+                        <input type="file" id="importFile" style="display: none;" accept=".json">
+                    </div>
+                    
+                    <div class="danger-zone" style="margin-top: 2rem;">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Danger Zone</h4>
+                        <p>These actions cannot be undone. Please proceed with caution.</p>
+                        <button class="btn btn-danger" onclick="clearAllData()">
+                            <i class="fas fa-trash"></i> Clear All Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <i class="fas fa-sun"></i>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.settings-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav
+            document.querySelectorAll('.settings-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to clicked nav item
+            event.currentTarget.classList.add('active');
+        }
+        
+        function saveSettings(section) {
+            // Get all form values
+            const settings = {};
+            
+            if (section === 'general') {
+                settings.language = document.getElementById('language').value;
+                settings.timezone = document.getElementById('timezone').value;
+                settings.dateFormat = document.getElementById('dateFormat').value;
+                settings.currency = document.getElementById('currency').value;
+            } else if (section === 'hotel') {
+                settings.hotelName = document.getElementById('hotelName').value;
+                settings.hotelTagline = document.getElementById('hotelTagline').value;
+                settings.hotelAddress = document.getElementById('hotelAddress').value;
+                settings.hotelPhone = document.getElementById('hotelPhone').value;
+                settings.hotelEmail = document.getElementById('hotelEmail').value;
+                settings.checkInTime = document.getElementById('checkInTime').value;
+                settings.checkOutTime = document.getElementById('checkOutTime').value;
+            } else if (section === 'booking') {
+                settings.maxAdvanceDays = document.getElementById('maxAdvanceDays').value;
+                settings.minStay = document.getElementById('minStay').value;
+                settings.cancellationPolicy = document.getElementById('cancellationPolicy').value;
+                settings.sameDayBooking = document.getElementById('sameDayBooking').checked;
+                settings.requireDeposit = document.getElementById('requireDeposit').checked;
+                settings.autoConfirm = document.getElementById('autoConfirm').checked;
+            } else if (section === 'notifications') {
+                settings.notifBooking = document.getElementById('notifBooking').checked;
+                settings.notifPayment = document.getElementById('notifPayment').checked;
+                settings.notifCancellation = document.getElementById('notifCancellation').checked;
+                settings.notifDailySummary = document.getElementById('notifDailySummary').checked;
+                settings.notifLowOccupancy = document.getElementById('notifLowOccupancy').checked;
+            } else if (section === 'security') {
+                settings.sessionTimeout = document.getElementById('sessionTimeout').value;
+                settings.minPasswordLength = document.getElementById('minPasswordLength').value;
+                settings.enable2FA = document.getElementById('enable2FA').checked;
+                settings.rememberDevice = document.getElementById('rememberDevice').checked;
+                settings.loginNotifications = document.getElementById('loginNotifications').checked;
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('hotelSettings_' + section, JSON.stringify(settings));
+            
+            showNotification('Settings saved successfully!', 'success');
+        }
+        
+        function exportData() {
+            const data = {
+                bookings: JSON.parse(localStorage.getItem('bookings') || '[]'),
+                guests: JSON.parse(localStorage.getItem('guests') || '[]'),
+                rooms: JSON.parse(localStorage.getItem('rooms') || '[]'),
+                settings: {
+                    general: JSON.parse(localStorage.getItem('hotelSettings_general') || '{}'),
+                    hotel: JSON.parse(localStorage.getItem('hotelSettings_hotel') || '{}'),
+                    booking: JSON.parse(localStorage.getItem('hotelSettings_booking') || '{}'),
+                    notifications: JSON.parse(localStorage.getItem('hotelSettings_notifications') || '{}'),
+                    security: JSON.parse(localStorage.getItem('hotelSettings_security') || '{}')
+                },
+                exportedAt: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'hotel-data-backup-' + new Date().toISOString().split('T')[0] + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Data exported successfully!', 'success');
+        }
+        
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear ALL data? This action cannot be undone!')) {
+                if (confirm('This will delete all bookings, guests, and settings. Are you absolutely sure?')) {
+                    localStorage.clear();
+                    showNotification('All data has been cleared. Please refresh the page.', 'success');
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
+                }
+            }
+        }
+        
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = 'notification ' + type;
+            notification.innerHTML = '<i class="fas fa-' + (type === 'success' ? 'check-circle' : 'exclamation-circle') + '"></i> ' + message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

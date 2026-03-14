@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rishitech Hotel Management System - Luxury Accommodation</title>
+    <meta name="description" content="Experience luxury at Rishitech Hotel Management System. Premium rooms, world-class amenities, and exceptional service.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">RH</div>
+                <span class="logo-text">Rishitech Hotel</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="nav-btn"> Login</a></li>
+            </ul>
+            
+            <div class="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Welcome to raaz Hotel</p>
+            <h1 class="hero-title">Experience Luxury<br><span>Like Never Before</span></h1>
+            <p class="hero-desc">Discover the perfect blend of comfort and elegance at our premium hotel. Your memorable journey starts here.</p>
+            <div class="hero-buttons">
+                <a href="booking.html" class="btn btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Now
+                </a>
+                <a href="rooms.html" class="btn btn-secondary">
+                    <i class="fas fa-bed"></i>
+                    View Rooms
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image scroll-animate">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600" alt="Luxury Hotel Interior">
+                </div>
+                <div class="about-content scroll-animate">
+                    <p class="section-subtitle">About Us</p>
+                    <h2>A Legacy of Excellence</h2>
+                    <p>Since our founding, Rishitech Hotel has been committed to providing the finest hospitality experience. Our dedicated team ensures every guest receives personalized attention and exceptional service.</p>
+                    <p>From elegantly appointed rooms to world-class dining, every detail has been carefully curated to exceed your expectations.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-concierge-bell"></i>
+                            </div>
+                            <div>
+                                <h4>24/7 Service</h4>
+                                <p class="text-secondary">Always here for you</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <div>
+                                <h4>Free WiFi</h4>
+                                <p class="text-secondary">High-speed internet</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div>
+                                <h4>Fine Dining</h4>
+                                <p class="text-secondary">Award-winning cuisine</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <div>
+                                <h4>Wellness Center</h4>
+                                <p class="text-secondary">Relax & rejuvenate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Rooms Section -->
+    <section class="rooms section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <p class="section-subtitle">Our Rooms</p>
+                <h2 class="section-title">Featured Accommodations</h2>
+                <p class="section-desc">Discover our carefully selected rooms designed for your ultimate comfort</p>
+            </div>
+            
+            <div class="rooms-grid">
+                <!-- Standard Room -->
+                <div class="room-card scroll-animate" data-room="standard">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500" alt="Standard Room">
+                        <span class="room-badge">Popular</span>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-title">Standard Room</h3>
+                        <p class="room-price">$99 <span>/ night</span></p>
+                        <div class="room-facilities">
+                            <span class="facility-tag"><i class="fas fa-bed"></i> King Bed</span>
+                            <span class="facility-tag"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="facility-tag"><i class="fas fa-tv"></i> TV</span>
+                            <span class="facility-tag"><i class="fas fa-bath"></i> Bath</span>
+                        </div>
+                        <a href="booking.html" class="room-btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Deluxe Room -->
+                <div class="room-card scroll-animate" data-room="deluxe">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=500" alt="Deluxe Room">
+                        <span class="room-badge">Best Value</span>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-title">Deluxe Room</h3>
+                        <p class="room-price">$149 <span>/ night</span></p>
+                        <div class="room-facilities">
+                            <span class="facility-tag"><i class="fas fa-bed"></i> King Bed</span>
+                            <span class="facility-tag"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="facility-tag"><i class="fas fa-tv"></i> TV</span>
+                            <span class="facility-tag"><i class="fas fa-bath"></i> Spa Bath</span>
+                            <span class="facility-tag"><i class="fas fa-coffee"></i> Breakfast</span>
+                        </div>
+                        <a href="booking.html" class="room-btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Suite Room -->
+                <div class="room-card scroll-animate" data-room="suite">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=500" alt="Suite Room">
+                        <span class="room-badge">Premium</span>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-title">Executive Suite</h3>
+                        <p class="room-price">$299 <span>/ night</span></p>
+                        <div class="room-facilities">
+                            <span class="facility-tag"><i class="fas fa-bed"></i> King Bed</span>
+                            <span class="facility-tag"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="facility-tag"><i class="fas fa-tv"></i> Smart TV</span>
+                            <span class="facility-tag"><i class="fas fa-bath"></i> Jacuzzi</span>
+                            <span class="facility-tag"><i class="fas fa-coffee"></i> Breakfast</span>
+                            <span class="facility-tag"><i class="fas fa-car"></i> Parking</span>
+                        </div>
+                        <a href="booking.html" class="room-btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="rooms.html" class="btn btn-secondary">View All Rooms</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <p class="section-subtitle">Our Services</p>
+                <h2 class="section-title">Premium Amenities</h2>
+                <p class="section-desc">Enjoy our wide range of facilities designed for your comfort</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="service-title">Restaurant</h3>
+                    <p class="service-desc">Experience exquisite dining with our award-winning chefs serving international cuisine.</p>
+                </div>
+                
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="service-title">Spa & Wellness</h3>
+                    <p class="service-desc">Rejuvenate your body and mind with our premium spa treatments and wellness programs.</p>
+                </div>
+                
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <h3 class="service-title">Swimming Pool</h3>
+                    <p class="service-desc">Take a refreshing dip in our temperature-controlled infinity pool with stunning views.</p>
+                </div>
+                
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3 class="service-title">Fitness Center</h3>
+                    <p class="service-desc">Stay active with our state-of-the-art gym equipment and personal training services.</p>
+                </div>
+                
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3 class="service-title">Room Service</h3>
+                    <p class="service-desc">Enjoy 24/7 in-room dining with our extensive menu of delicious options.</p>
+                </div>
+                
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                    <h3 class="service-title">Free Parking</h3>
+                    <p class="service-desc">Complimentary parking available for all guests with secure vehicle storage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <p class="section-subtitle">Testimonials</p>
+                <h2 class="section-title">What Our Guests Say</h2>
+                <p class="section-desc">Read reviews from our valued guests</p>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card scroll-animate">
+                    <div class="review-content">
+                        <p class="review-text">"Absolutely stunning hotel! The staff went above and beyond to make our anniversary special. The room was immaculate and the views were breathtaking."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">JD</div>
+                            <div class="review-info">
+                                <h4>John Davidson</h4>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card scroll-animate">
+                    <div class="review-content">
+                        <p class="review-text">"Perfect business trip! The location is ideal, the meeting facilities are excellent, and the beds are incredibly comfortable. Will definitely return."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">SM</div>
+                            <div class="review-info">
+                                <h4>Sarah Mitchell</h4>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card scroll-animate">
+                    <div class="review-content">
+                        <p class="review-text">"Family vacation was amazing! The kids loved the pool and the staff was so accommodating. The restaurant had great options for everyone."</p>
+                        <div class="review-author">
+                            <div class="review-avatar">RW</div>
+                            <div class="review-info">
+                                <h4>Robert Wilson</h4>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background: linear-gradient(135deg, var(--dark-bg-secondary) 0%, var(--dark-bg) 100%);">
+        <div class="container" style="text-align: center;">
+            <div class="scroll-animate">
+                <p class="section-subtitle">Ready to Stay?</p>
+                <h2 class="section-title">Rishitech Dream Vacation</h2>
+                <p class="section-desc" style="margin-bottom: 2rem;">Experience luxury and comfort at Rishitech Hotel. Book now and get exclusive discounts!</p>
+                <a href="booking.html" class="btn btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">RH</div>
+                        <span class="logo-text">Rishitech Hotel</span>
+                    </a>
+                    <p>Experience the ultimate in luxury accommodation. Your comfort is our priority.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="rooms.html">Rooms</a>
+                    <a href="booking.html">Booking</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Admin Login</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-title">Services</h4>
+                    <a href="#">Restaurant</a>
+                    <a href="#">Spa</a>
+                    <a href="#">Pool</a>
+                    <a href="#">Gym</a>
+                    <a href="#">Events</a>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, Paradise City</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@smarthotel.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rishitech Hotel Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <i class="fas fa-sun"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

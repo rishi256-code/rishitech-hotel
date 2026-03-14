@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Rishitech Hotel Management System</title>
+    <meta name="description" content="Rishitech Hotel Admin Dashboard - Manage bookings, rooms, and more.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Dashboard-specific styles */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .dashboard-main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--dark-bg);
+        }
+        
+        .dashboard-content {
+            display: block;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+        }
+        
+        .logout-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        @media (max-width: 1200px) {
+            .dashboard-main {
+                margin-left: 0;
+            }
+            
+            .dashboard-sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .dashboard-sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard Sidebar -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">RH</div>
+            <span class="logo-text">Rishitech Hotel</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="active">
+                <i class="fas fa-th-large"></i>
+                Dashboard
+            </a>
+            <a href="booking.html">
+                <i class="fas fa-calendar-alt"></i>
+                Bookings
+            </a>
+            <a href="rooms.html">
+                <i class="fas fa-bed"></i>
+                Rooms
+            </a>
+            <a href="guests.html">
+                <i class="fas fa-users"></i>
+                Guests
+            </a>
+            <a href="reports.html">
+                <i class="fas fa-chart-bar"></i>
+                Reports
+            </a>
+            <a href="settings.html">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+            <a href="#" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Dashboard Main Content -->
+    <main class="dashboard-main">
+        <div class="dashboard-header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p class="text-secondary">Welcome back! Here's your hotel overview.</p>
+            </div>
+            <div class="header-actions">
+                <div class="user-profile">
+                    <div class="user-avatar">A</div>
+                    <span>Admin</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="dashboard-stats">
+            <div class="stat-card scroll-animate">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 class="counter" data-target="124">0</h3>
+                    <p>Total Bookings</p>
+                </div>
+            </div>
+            
+            <div class="stat-card scroll-animate">
+                <div class="stat-icon">
+                    <i class="fas fa-bed"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 class="counter" data-target="45">0</h3>
+                    <p>Available Rooms</p>
+                </div>
+            </div>
+            
+            <div class="stat-card scroll-animate">
+                <div class="stat-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 class="counter" data-target="89">0</h3>
+                    <p>Confirmed Guests</p>
+                </div>
+            </div>
+            
+            <div class="stat-card scroll-animate">
+                <div class="stat-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>$<span class="counter" data-target="45000">0</span></h3>
+                    <p>Total Revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content Grid -->
+        <div class="dashboard-grid">
+            <!-- Recent Bookings -->
+            <div class="dashboard-card scroll-animate">
+                <h3>Recent Bookings</h3>
+                <div class="table-responsive">
+                    <table class="booking-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Guest Name</th>
+                                <th>Email</th>
+                                <th>Room</th>
+                                <th>Check-in</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bookings-table-body">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Room Management -->
+            <div class="dashboard-card scroll-animate">
+                <h3>Room Availability</h3>
+                <div class="room-list">
+                    <div class="room-item">
+                        <div class="room-item-info">
+                            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=100" alt="Standard">
+                            <div>
+                                <h4>Standard Room</h4>
+                                <p class="text-secondary">15 available</p>
+                            </div>
+                        </div>
+                        <span class="status-badge status-confirmed">Available</span>
+                    </div>
+                    
+                    <div class="room-item">
+                        <div class="room-item-info">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=100" alt="Deluxe">
+                            <div>
+                                <h4>Deluxe Room</h4>
+                                <p class="text-secondary">8 available</p>
+                            </div>
+                        </div>
+                        <span class="status-badge status-confirmed">Available</span>
+                    </div>
+                    
+                    <div class="room-item">
+                        <div class="room-item-info">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=100" alt="Suite">
+                            <div>
+                                <h4>Executive Suite</h4>
+                                <p class="text-secondary">3 available</p>
+                            </div>
+                        </div>
+                        <span class="status-badge status-pending">Limited</span>
+                    </div>
+                    
+                    <div class="room-item">
+                        <div class="room-item-info">
+                            <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?w=100" alt="Presidential">
+                            <div>
+                                <h4>Presidential Suite</h4>
+                                <p class="text-secondary">1 available</p>
+                            </div>
+                        </div>
+                        <span class="status-badge status-pending">Limited</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dashboard-card scroll-animate" style="margin-top: 2rem;">
+            <h3>Quick Actions</h3>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                <a href="booking.html" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    New Booking
+                </a>
+                <a href="rooms.html" class="btn btn-secondary">
+                    <i class="fas fa-bed"></i>
+                    Add Room
+                </a>
+                <a href="reports.html" class="btn btn-secondary">
+                    <i class="fas fa-file-export"></i>
+                    Export Reports
+                </a>
+                <a href="settings.html" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i>
+                    Send Newsletter
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <i class="fas fa-sun"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script>
+        // Check authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            // For demo purposes, we'll allow access
+            // In production, uncomment the following line:
+            // checkAuth();
+            
+            // Load dashboard data
+            loadDashboardData();
+        });
+        
+        // Load dashboard data function
+        function loadDashboardData() {
+            // Load bookings from localStorage
+            let bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            
+            // If no bookings, add some demo data
+            if (bookings.length === 0) {
+                bookings = [
+                    {
+                        id: 1001,
+                        name: 'John Smith',
+                        email: 'john@example.com',
+                        roomType: 'deluxe',
+                        checkIn: '2024-03-20',
+                        status: 'confirmed'
+                    },
+                    {
+                        id: 1002,
+                        name: 'Sarah Johnson',
+                        email: 'sarah@example.com',
+                        roomType: 'suite',
+                        checkIn: '2024-03-22',
+                        status: 'pending'
+                    },
+                    {
+                        id: 1003,
+                        name: 'Michael Brown',
+                        email: 'michael@example.com',
+                        roomType: 'standard',
+                        checkIn: '2024-03-25',
+                        status: 'confirmed'
+                    },
+                    {
+                        id: 1004,
+                        name: 'Emily Davis',
+                        email: 'emily@example.com',
+                        roomType: 'deluxe',
+                        checkIn: '2024-03-28',
+                        status: 'confirmed'
+                    },
+                    {
+                        id: 1005,
+                        name: 'David Wilson',
+                        email: 'david@example.com',
+                        roomType: 'suite',
+                        checkIn: '2024-03-30',
+                        status: 'pending'
+                    }
+                ];
+            }
+            
+            displayBookings(bookings);
+        }
+        
+        function displayBookings(bookings) {
+            const tableBody = document.querySelector('.bookings-table-body');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = bookings.map(function(booking) {
+                const statusClass = booking.status === 'confirmed' ? 'confirmed' : 
+                                   booking.status === 'pending' ? 'pending' : 'cancelled';
+                const statusText = booking.status.charAt(0).toUpperCase() + booking.status.slice(1);
+                
+                // Show confirm button only for pending bookings
+                const actionButtons = booking.status === 'pending' ? 
+                    `<button class="btn-action btn-confirm" onclick="confirmBooking(${booking.id})" title="Confirm Booking">
+                        <i class="fas fa-check"></i> Confirm
+                    </button>` : 
+                    `<span style="color: var(--text-muted); font-size: 0.85rem;">-</span>`;
+                
+                return `
+                    <tr>
+                        <td>#${booking.id}</td>
+                        <td>${booking.name}</td>
+                        <td>${booking.email}</td>
+                        <td>${capitalizeFirst(booking.roomType)}</td>
+                        <td>${formatDate(booking.checkIn)}</td>
+                        <td>
+                            <span class="status-badge status-${statusClass}">
+                                ${statusText}
+                            </span>
+                        </td>
+                        <td>${actionButtons}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        // Confirm/Approve a pending booking
+        function confirmBooking(bookingId) {
+            // Load bookings from localStorage
+            let bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            
+            // Find and update the booking status
+            const bookingIndex = bookings.findIndex(b => b.id === bookingId);
+            if (bookingIndex !== -1) {
+                bookings[bookingIndex].status = 'confirmed';
+                localStorage.setItem('bookings', JSON.stringify(bookings));
+                
+                // Show success notification
+                showNotification('Booking confirmed successfully!', 'success');
+                
+                // Reload the bookings display
+                displayBookings(bookings);
+                
+                // Update dashboard stats
+                updateBookingStats();
+            }
+        }
+        
+        // Update booking statistics
+        function updateBookingStats() {
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            const pendingEl = document.getElementById('pending-bookings');
+            const confirmedEl = document.getElementById('confirmed-bookings');
+            
+            if (pendingEl) {
+                pendingEl.textContent = bookings.filter(b => b.status === 'pending').length;
+            }
+            if (confirmedEl) {
+                confirmedEl.textContent = bookings.filter(b => b.status === 'confirmed').length;
+            }
+        }
+        
+        function capitalizeFirst(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+        
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

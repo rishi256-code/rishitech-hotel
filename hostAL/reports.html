@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - Rishitech Hotel Management System</title>
+    <meta name="description" content="Rishitech Hotel Admin - Reports and Analytics">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .dashboard-main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--dark-bg);
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+        }
+        
+        .logout-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .dashboard-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .date-filters {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-size: 0.875rem;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: var(--text-dark);
+            border-color: var(--primary-color);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--gradient-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+        
+        .stat-info h4 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--text-light);
+        }
+        
+        .stat-info p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .stat-change {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        
+        .stat-change.positive {
+            color: #10b981;
+        }
+        
+        .stat-change.negative {
+            color: #ef4444;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .chart-container {
+            background: var(--dark-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: 350px;
+        }
+        
+        .chart-container h4 {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .report-table th,
+        .report-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .report-table th {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .report-table td {
+            color: var(--text-light);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--dark-bg);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-gold);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            border: none;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-gold);
+            color: var(--text-dark);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--glass-bg);
+            border-color: var(--text-light);
+        }
+        
+        .top-rooms {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .top-room-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .top-room-info {
+            flex: 1;
+        }
+        
+        .top-room-info h5 {
+            margin: 0;
+            color: var(--text-light);
+        }
+        
+        .top-room-info p {
+            margin: 0.25rem 0 0;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .dashboard-main {
+                margin-left: 0;
+            }
+            
+            .dashboard-sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .dashboard-sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard Sidebar -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">RH</div>
+            <span class="logo-text">Rishitech Hotel</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">
+                <i class="fas fa-th-large"></i>
+                Dashboard
+            </a>
+            <a href="booking.html">
+                <i class="fas fa-calendar-alt"></i>
+                Bookings
+            </a>
+            <a href="rooms.html">
+                <i class="fas fa-bed"></i>
+                Rooms
+            </a>
+            <a href="guests.html">
+                <i class="fas fa-users"></i>
+                Guests
+            </a>
+            <a href="reports.html" class="active">
+                <i class="fas fa-chart-bar"></i>
+                Reports
+            </a>
+            <a href="settings.html">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+            <a href="#" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="dashboard-header">
+            <div>
+                <h1>Reports & Analytics</h1>
+                <p class="text-secondary">Track your hotel performance and insights</p>
+            </div>
+            <div class="header-actions">
+                <div class="user-profile">
+                    <div class="user-avatar">A</div>
+                    <span>Admin</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card scroll-animate">
+                <div class="stat-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-info">
+                    <h4>$<span id="total-revenue">0</span></h4>
+                    <p>Total Revenue</p>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +12.5% vs last month
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card scroll-animate">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h4 id="total-bookings">0</h4>
+                    <p>Total Bookings</p>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +8.2% vs last month
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card scroll-animate">
+                <div class="stat-icon">
+                    <i class="fas fa-bed"></i>
+                </div>
+                <div class="stat-info">
+                    <h4><span id="occupancy-rate">0</span>%</h4>
+                    <p>Occupancy Rate</p>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +5.3% vs last month
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card scroll-animate">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-info">
+                    <h4 id="avg-rating">0.0</h4>
+                    <p>Average Rating</p>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +0.2 vs last month
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3>Revenue & Bookings Overview</h3>
+                <div class="date-filters">
+                    <button class="filter-btn active" onclick="setDateFilter('week')">Week</button>
+                    <button class="filter-btn" onclick="setDateFilter('month')">Month</button>
+                    <button class="filter-btn" onclick="setDateFilter('year')">Year</button>
+                </div>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h4>Monthly Revenue</h4>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h4>Bookings by Room Type</h4>
+                    <canvas id="bookingsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Reports -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3>Top Performing Rooms</h3>
+                <button class="btn btn-primary" onclick="exportReport()">
+                    <i class="fas fa-download"></i> Export Report
+                </button>
+            </div>
+            <div class="top-rooms">
+                <div class="top-room-item">
+                    <div class="top-room-info">
+                        <h5>Executive Suite</h5>
+                        <p>45 bookings | $13,455 revenue</p>
+                    </div>
+                    <div class="progress-bar" style="width: 200px;">
+                        <div class="progress-fill" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <div class="top-room-item">
+                    <div class="top-room-info">
+                        <h5>Deluxe Room</h5>
+                        <p>38 bookings | $5,662 revenue</p>
+                    </div>
+                    <div class="progress-bar" style="width: 200px;">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <div class="top-room-item">
+                    <div class="top-room-info">
+                        <h5>Standard Room</h5>
+                        <p>28 bookings | $2,772 revenue</p>
+                    </div>
+                    <div class="progress-bar" style="width: 200px;">
+                        <div class="progress-fill" style="width: 55%;"></div>
+                    </div>
+                </div>
+                <div class="top-room-item">
+                    <div class="top-room-info">
+                        <h5>Presidential Suite</h5>
+                        <p>13 bookings | $9,114 revenue</p>
+                    </div>
+                    <div class="progress-bar" style="width: 200px;">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3>Recent Transactions</h3>
+            </div>
+            <div class="table-responsive">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Guest</th>
+                            <th>Room</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <i class="fas fa-sun"></i>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Report data
+        let revenueChart, bookingsChart;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadReportData();
+            initCharts();
+        });
+        
+        function loadReportData() {
+            // Get bookings from localStorage
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            
+            // Calculate stats
+            const totalRevenue = bookings.reduce((sum, b) => {
+                const nights = calculateNights(b.checkIn, b.checkOut);
+                const price = getRoomPrice(b.roomType);
+                return sum + (nights * price);
+            }, 0);
+            
+            // Demo data for demonstration
+            document.getElementById('total-revenue').textContent = totalRevenue > 0 ? totalRevenue.toLocaleString() : '45,000';
+            document.getElementById('total-bookings').textContent = bookings.length > 0 ? bookings.length : '124';
+            document.getElementById('occupancy-rate').textContent = '78';
+            document.getElementById('avg-rating').textContent = '4.8';
+            
+            // Load transactions
+            loadTransactions();
+        }
+        
+        function loadTransactions() {
+            const transactions = [
+                { id: 'TRX-001', guest: 'John Smith', room: 'Deluxe Room', amount: 447, date: '2024-03-15', status: 'completed' },
+                { id: 'TRX-002', guest: 'Sarah Johnson', room: 'Executive Suite', amount: 897, date: '2024-03-14', status: 'completed' },
+                { id: 'TRX-003', guest: 'Michael Brown', room: 'Standard Room', amount: 198, date: '2024-03-14', status: 'pending' },
+                { id: 'TRX-004', guest: 'Emily Davis', room: 'Presidential Suite', amount: 1497, date: '2024-03-13', status: 'completed' },
+                { id: 'TRX-005', guest: 'David Wilson', room: 'Deluxe Room', amount: 447, date: '2024-03-13', status: 'completed' }
+            ];
+            
+            const tbody = document.getElementById('transactions-body');
+            tbody.innerHTML = transactions.map(t => `
+                <tr>
+                    <td>${t.id}</td>
+                    <td>${t.guest}</td>
+                    <td>${t.room}</td>
+                    <td>$${t.amount}</td>
+                    <td>${formatDate(t.date)}</td>
+                    <td>
+                        <span class="status-badge status-${t.status === 'completed' ? 'confirmed' : 'pending'}">
+                            ${capitalizeFirst(t.status)}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function initCharts() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            revenueChart = new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [12000, 15000, 18000, 14000, 16000, 19000, 22000, 25000, 21000, 18000, 20000, 24000],
+                        borderColor: '#d4af37',
+                        backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#888'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#888'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Bookings by Room Type Chart
+            const bookingsCtx = document.getElementById('bookingsChart').getContext('2d');
+            bookingsChart = new Chart(bookingsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Standard', 'Deluxe', 'Suite', 'Presidential'],
+                    datasets: [{
+                        data: [28, 38, 45, 13],
+                        backgroundColor: [
+                            '#6366f1',
+                            '#d4af37',
+                            '#10b981',
+                            '#f43f5e'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#888',
+                                padding: 20
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function setDateFilter(filter) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update chart data based on filter
+            let data;
+            if (filter === 'week') {
+                data = [1200, 1500, 1100, 1400, 1600, 1300, 1500];
+                revenueChart.data.labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            } else if (filter === 'month') {
+                data = [12000, 15000, 18000, 14000];
+                revenueChart.data.labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+            } else {
+                data = [12000, 15000, 18000, 14000, 16000, 19000, 22000, 25000, 21000, 18000, 20000, 24000];
+                revenueChart.data.labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            }
+            
+            revenueChart.data.datasets[0].data = data;
+            revenueChart.update();
+        }
+        
+        function exportReport() {
+            showNotification('Report exported successfully!', 'success');
+        }
+        
+        function calculateNights(checkIn, checkOut) {
+            if (!checkIn || !checkOut) return 1;
+            const start = new Date(checkIn);
+            const end = new Date(checkOut);
+            const diffTime = Math.abs(end - start);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays > 0 ? diffDays : 1;
+        }
+        
+        function getRoomPrice(roomType) {
+            const prices = {
+                'standard': 99,
+                'deluxe': 149,
+                'suite': 299,
+                'presidential': 599
+            };
+            return prices[roomType] || 99;
+        }
+        
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+        
+        function capitalizeFirst(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+        
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

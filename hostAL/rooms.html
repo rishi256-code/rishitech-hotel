@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Rooms - Rishitech Hotel Management System</title>
+    <meta name="description" content="Explore our luxury rooms and suites at Rishitech Hotel. Choose from Standard, Deluxe, and Executive Suite rooms.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">RH</div>
+                <span class="logo-text">Rishitech Hotel</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html" class="active">Rooms</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="nav-btn">Admin Login</a></li>
+            </ul>
+            
+            <div class="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1 class="page-title">Our Rooms</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Rooms</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="rooms section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <p class="section-subtitle">Accommodations</p>
+                <h2 class="section-title">Choose Your Perfect Room</h2>
+                <p class="section-desc">Discover our range of beautifully appointed rooms designed for your comfort</p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="filter-buttons" style="text-align: center; margin-bottom: 3rem;">
+                <button class="btn btn-secondary filter-btn active" data-filter="all">All Rooms</button>
+                <button class="btn btn-secondary filter-btn" data-filter="standard">Standard</button>
+                <button class="btn btn-secondary filter-btn" data-filter="deluxe">Deluxe</button>
+                <button class="btn btn-secondary filter-btn" data-filter="suite">Suite</button>
+            </div>
+            
+            <div class="rooms-grid">
+                <!-- Standard Room 1 -->
+                <div class="room-card scroll-animate" data-room="standard">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500" alt="Standard Room">
+                        <span class="room-badge">Popular</span>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-title">Standard Room</h3>
+                        <p class="room-price">$99 <span>/ night</span></p>
+                        <div class="room-facilities">
+                            <span class="facility-tag"><i class="fas fa-bed"></i> King Bed</span>
+                            <span class="facility-tag"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="facility-tag"><i class="fas fa-tv"></i> TV</span>
+                            <span class="facility-tag"><i class="fas fa-bath"></i> Bath</span>
+                            <span class="facility-tag"><i class="fas fa-snowflake"></i> AC</span>
+                        </div>
+                        <a href="booking.html" class="room-btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Standard Room 2 -->
+                <div class="room-card scroll-animate" data-room="standard">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=500" alt="Standard Twin Room">
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-title">Standard Twin Room</h3>
+                        <p class="room-price">$89 <span>/ night</span></p>
+                        <div class="room-facilities">
+                            <span class="facility-tag"><i class="fas fa-bed"></i> Twin Beds</span>
+                            <span class="facility-tag"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="facility-tag"><i class="fas fa-tv"></i> TV</span>
+                            <span class="facility-tag"><i class="fas fa-bath"></i> Bath</span>
+                            <span class="facility-tag"><i class="fas fa-snowflake"></i> AC</span>
+                        </div>
+                        <a href="booking.html" class="room-btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Deluxe Room 1 -->
+                <div class="room-card scroll-animate" data-room="deluxe">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=500" alt="Deluxe Room">
+                        <span class="room-badge">Best Value</span>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-title">Deluxe Room</h3>
+                        <p class="room-price">$149 <span>/ night</span></p>
+                        <div class="room-facilities">
+                            <span class="facility-tag"><i class="fas fa-bed"></i> King Bed</span>
+                            <span class="facility-tag"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="facility-tag"><i class="fas fa-tv"></i> Smart TV</span>
+                            <span class="facility-tag"><i class="fas fa-bath"></i> Spa Bath</span>
+                            <span class="facility-tag"><i class="fas fa-coffee"></i> Breakfast</span>
+                            <span class="facility-tag"><i class="fas fa-snowflake"></i> AC</span>
+                        </div>
+                        <a href="booking.html" class="room-btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Deluxe Room 2 -->
+                <div class="room-card scroll-animate" data-room="deluxe">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=500" alt="Deluxe Sea View">
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-title">Deluxe Sea View</h3>
+                        <p class="room-price">$179 <span>/ night</span></p>
+                        <div class="room-facilities">
+                            <span class="facility-tag"><i class="fas fa-bed"></i> King Bed</span>
+                            <span class="facility-tag"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="facility-tag"><i class="fas fa-tv"></i> Smart TV</span>
+                            <span class="facility-tag"><i class="fas fa-bath"></i> Spa Bath</span>
+                            <span class="facility-tag"><i class="fas fa-coffee"></i> Breakfast</span>
+                            <span class="facility-tag"><i class="fas fa-water"></i> Sea View</span>
+                        </div>
+                        <a href="booking.html" class="room-btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Suite Room 1 -->
+                <div class="room-card scroll-animate" data-room="suite">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=500" alt="Executive Suite">
+                        <span class="room-badge">Premium</span>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-title">Executive Suite</h3>
+                        <p class="room-price">$299 <span>/ night</span></p>
+                        <div class="room-facilities">
+                            <span class="facility-tag"><i class="fas fa-bed"></i> King Bed</span>
+                            <span class="facility-tag"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="facility-tag"><i class="fas fa-tv"></i> Smart TV</span>
+                            <span class="facility-tag"><i class="fas fa-bath"></i> Jacuzzi</span>
+                            <span class="facility-tag"><i class="fas fa-coffee"></i> Breakfast</span>
+                            <span class="facility-tag"><i class="fas fa-car"></i> Parking</span>
+                            <span class="facility-tag"><i class="fas fa-couch"></i> Living Area</span>
+                        </div>
+                        <a href="booking.html" class="room-btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Suite Room 2 -->
+                <div class="room-card scroll-animate" data-room="suite">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?w=500" alt="Presidential Suite">
+                        <span class="room-badge">Luxury</span>
+                    </div>
+                    <div class="room-content">
+                        <h3 class="room-title">Presidential Suite</h3>
+                        <p class="room-price">$499 <span>/ night</span></p>
+                        <div class="room-facilities">
+                            <span class="facility-tag"><i class="fas fa-bed"></i> King Bed</span>
+                            <span class="facility-tag"><i class="fas fa-wifi"></i> WiFi</span>
+                            <span class="facility-tag"><i class="fas fa-tv"></i> Smart TV</span>
+                            <span class="facility-tag"><i class="fas fa-bath"></i> Jacuzzi</span>
+                            <span class="facility-tag"><i class="fas fa-utensils"></i> Private Chef</span>
+                            <span class="facility-tag"><i class="fas fa-car"></i> Parking</span>
+                            <span class="facility-tag"><i class="fas fa-couch"></i> Living Area</span>
+                            <span class="facility-tag"><i class="fas fa-door-open"></i> Butler</span>
+                        </div>
+                        <a href="booking.html" class="room-btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="services section">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <p class="section-subtitle">Room Amenities</p>
+                <h2 class="section-title">What You'll Enjoy</h2>
+                <p class="section-desc">Every room includes these premium amenities</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3 class="service-title">High-Speed WiFi</h3>
+                    <p class="service-desc">Complimentary high-speed internet access in all rooms.</p>
+                </div>
+                
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3 class="service-title">24/7 Room Service</h3>
+                    <p class="service-desc">Order delicious meals and snacks anytime.</p>
+                </div>
+                
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="service-title">Laundry Service</h3>
+                    <p class="service-desc">Professional laundry and dry cleaning services.</p>
+                </div>
+                
+                <div class="service-card scroll-animate">
+                    <div class="service-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="service-title">Safe & Secure</h3>
+                    <p class="service-desc">In-room safe for your valuables.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">RH</div>
+                        <span class="logo-text">Rishitech Hotel</span>
+                    </a>
+                    <p>Experience the ultimate in luxury accommodation. Your comfort is our priority.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="rooms.html">Rooms</a>
+                    <a href="booking.html">Booking</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Admin Login</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-title">Services</h4>
+                    <a href="#">Restaurant</a>
+                    <a href="#">Spa</a>
+                    <a href="#">Pool</a>
+                    <a href="#">Gym</a>
+                    <a href="#">Events</a>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, Paradise City</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@smarthotel.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rishitech Hotel Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <i class="fas fa-sun"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
